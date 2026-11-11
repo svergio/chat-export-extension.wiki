@@ -14,6 +14,8 @@ Open stack for **owning your LLM chats**: Chrome extension (manual export), loca
 | [Дашборд и безопасность](Dashboard-and-Security-RU) | RU |
 | [FAQ and troubleshooting](FAQ-and-Troubleshooting) | EN |
 | [FAQ и решение проблем](FAQ-and-Troubleshooting-RU) | RU |
+| [Contributing](Contributing) | EN |
+| [Участие в разработке](Contributing-RU) | RU |
 
 **Repos:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
 
