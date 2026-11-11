@@ -67,7 +67,22 @@ exports/
 server.log
 ```
 
-Смените `dashboard.password` до общего доступа к ПК. Переменные: `CHAT_EXPORT_HOME`, `CHAT_EXPORT_DB_*`, `CHAT_EXPORT_SKIP_MCP_CONFIG=1`.
+Смените `dashboard.password` до общего доступа к ПК. Удобнее **`.env`** (копия [`.env.example` сервера](https://github.com/svergio/chat-export-server/blob/main/.env.example)): `CHAT_EXPORT_ADMIN_PASS`, `CHAT_EXPORT_MCP_TOKEN`, `CHAT_EXPORT_BROWSER_TOKENS`, `CHAT_EXPORT_HOME`, `CHAT_EXPORT_PORT` и др. перекрывают `config.json` при старте.
+
+### Docker + Colima (опционально)
+
+**Docker Desktop не нужен.** На macOS — [Colima](https://github.com/abiosoft/colima):
+
+```sh
+colima start
+docker context use colima
+cp .env.example .env    # минимум CHAT_EXPORT_ADMIN_PASS
+docker --context colima compose build
+docker --context colima compose up -d
+curl -sS http://127.0.0.1:8765/health
+```
+
+Данные — том Compose → `/data` в контейнере. Остановите контейнеры, если порт `8765` нужен локальному демону. Отдельный nginx-фронт: README сервера и [дашборда](https://github.com/svergio/chat-export-dashboard) + `docker-compose.yml`.
 
 Демон сопровождения: `tmp-scripts/ensure-daemon.mjs` — порт `8765`, опция `--sync-mcp-json` для `.cursor/mcp.json`.
 

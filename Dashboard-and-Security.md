@@ -14,7 +14,7 @@ URL: `http://127.0.0.1:8765/dashboard/` (static build from [chat-export-dashboar
 
 Admin login uses a server-side session (not your `cem_` MCP key). Configure credentials via server env / config — see server `SECURITY.md`.
 
-Themes: dark/light/auto and five provider **skins** (match extension popup).
+Themes: dark/light/auto and **eight** provider **skins** (ChatGPT, Grok, Grok-X, Copilot, Claude, Qwen, DeepSeek, Perplexity — match extension popup).
 
 ## Security model (local-first)
 
