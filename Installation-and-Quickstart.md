@@ -42,3 +42,59 @@ Create `cem_` keys with `chat-export-server key new`. Never commit real tokens.
 ## 5. Dashboard (optional)
 
 Build [chat-export-dashboard](https://github.com/svergio/chat-export-dashboard) (`npm run build`) and copy `public/` into `chat-export-server/dashboard/public/`, or use the server submodule. Open `http://127.0.0.1:8765/dashboard/` and sign in with the admin session configured on the server.
+
+## Configuration reference
+
+### Extension storage (`ce.settings`)
+
+| Field | Default | Notes |
+|-------|---------|-------|
+| `serverOn` | `false` | WebSocket bridge |
+| `host` / `port` | `127.0.0.1` / `8765` | Must match server |
+| `apiKey` | empty | Paste `ceb_…` from server or dashboard **Browsers** |
+| `allowDestructive` | `false` | MCP delete gate |
+| `rpcTimeoutS` | `60` | Extension RPC timeout |
+
+See [extension README Configuration](https://github.com/svergio/chat-export-extension#configuration).
+
+### Server home (`CHAT_EXPORT_HOME`, default `~/.chat-export`)
+
+```text
+~/.chat-export/
+  config.json     # port, dashboard login, platform matrix
+  keys.json       # MCP key hashes only
+  audit.log
+  exports/
+  server.log
+```
+
+Set `dashboard.password` in `config.json` before sharing the machine. Environment overrides: `CHAT_EXPORT_HOME`, `CHAT_EXPORT_DB_*`, `CHAT_EXPORT_SKIP_MCP_CONFIG=1`.
+
+Optional maintainer daemon: `tmp-scripts/ensure-daemon.mjs` in the Chat Export workspace keeps the server on `:8765` and can sync `Bearer cem_…` into `.cursor/mcp.json` (`--sync-mcp-json`).
+
+### Cursor MCP snippet
+
+Project or user config (redact real keys):
+
+```json
+{
+  "mcpServers": {
+    "chat-export": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer cem_YOUR_KEY_HERE" }
+    }
+  }
+}
+```
+
+Workflow: `chat-export-server key new` → paste into MCP config → `browsers_bind` → `chats_list` / `chat_ask`.
+
+### Dashboard login
+
+| | |
+|-|-|
+| URL | `http://127.0.0.1:8765/dashboard/` |
+| User / pass | `dashboard.username` / `dashboard.password` in `config.json` (defaults `admin` / `changeme`) |
+| Not used for | MCP Bearer (`cem_`) — separate secret |
+
+Enroll browser tokens (`ceb_`) from **Browsers**; rotate MCP keys from **Settings**.

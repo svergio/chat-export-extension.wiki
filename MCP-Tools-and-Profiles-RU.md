@@ -27,6 +27,27 @@
 
 Актуальный список — в README сервера и `platforms_capabilities`.
 
+## Cursor и mcpo
+
+**Cursor:** HTTP MCP в `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "chat-export": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer cem_ВАШ_КЛЮЧ" }
+    }
+  }
+}
+```
+
+Ключи: `chat-export-server key new` (`cek_` / `cem_`); в `~/.chat-export/keys.json` только хеши.
+
+**mcpo (Open WebUI):** проксируйте тот же URL `http://127.0.0.1:8765/mcp` с заголовком `Authorization`. Cursor может ходить напрямую, без mcpo.
+
+Порядок: сервер → MCP-ключ → мост расширения с `ceb_` → вкладка провайдера → `browsers_bind`.
+
 ## `chat_ask` и `request_id`
 
 - Короткий вопрос — `chat_ask`.

@@ -42,3 +42,50 @@ chat-export-server start
 ## 5. Дашборд (опционально)
 
 Соберите [chat-export-dashboard](https://github.com/svergio/chat-export-dashboard), скопируйте `public/` в `chat-export-server/dashboard/public/`. Откройте `http://127.0.0.1:8765/dashboard/`.
+
+## Справка по настройке
+
+### Расширение (`ce.settings`)
+
+| Поле | По умолчанию | Заметки |
+|------|--------------|---------|
+| `serverOn` | `false` | Мост WebSocket |
+| `host` / `port` | `127.0.0.1` / `8765` | Как у сервера |
+| `apiKey` | пусто | `ceb_…` с сервера или **Браузеры** в дашборде |
+| `allowDestructive` | `false` | Удаление через MCP |
+| `rpcTimeoutS` | `60` | Таймаут RPC |
+
+Подробнее: [README extension — Configuration](https://github.com/svergio/chat-export-extension#%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0).
+
+### Каталог сервера (`CHAT_EXPORT_HOME`, по умолчанию `~/.chat-export`)
+
+```text
+config.json   # порт, пароль дашборда, платформы
+keys.json     # только хеши MCP-ключей
+audit.log
+exports/
+server.log
+```
+
+Смените `dashboard.password` до общего доступа к ПК. Переменные: `CHAT_EXPORT_HOME`, `CHAT_EXPORT_DB_*`, `CHAT_EXPORT_SKIP_MCP_CONFIG=1`.
+
+Демон сопровождения: `tmp-scripts/ensure-daemon.mjs` — порт `8765`, опция `--sync-mcp-json` для `.cursor/mcp.json`.
+
+### Cursor MCP
+
+```json
+{
+  "mcpServers": {
+    "chat-export": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer cem_ВАШ_КЛЮЧ" }
+    }
+  }
+}
+```
+
+Цепочка: `key new` → MCP config → `browsers_bind` → `chats_list` / `chat_ask`.
+
+### Вход в дашборд
+
+URL: `http://127.0.0.1:8765/dashboard/`. Логин/пароль из `config.json` (`admin` / `changeme` по умолчанию). Bearer `cem_` сюда не подставляется — отдельный секрет для MCP.

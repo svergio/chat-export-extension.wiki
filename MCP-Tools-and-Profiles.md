@@ -29,6 +29,27 @@ When starting MCP you can limit exposed tools (dashboard/server config):
 
 Exact tool lists follow server `registerTools` — check `platforms_capabilities` and server README for the current set.
 
+## Cursor and mcpo
+
+**Cursor / VS Code:** add HTTP MCP in `.cursor/mcp.json` (or user-level MCP settings):
+
+```json
+{
+  "mcpServers": {
+    "chat-export": {
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer cem_YOUR_KEY_HERE" }
+    }
+  }
+}
+```
+
+Create keys with `chat-export-server key new` (prefix `cek_` or `cem_`). The server stores only hashes in `~/.chat-export/keys.json`.
+
+**mcpo (Open WebUI and similar):** if your stack exposes MCP through an OpenAPI proxy (e.g. mcpo on another localhost port), point that proxy at the same `http://127.0.0.1:8765/mcp` URL and forward the `Authorization` header. Cursor can use HTTP directly without mcpo.
+
+**Checklist:** server running → MCP key in client → extension bridge on with `ceb_` → logged-in provider tab → `browsers_bind` → tools.
+
 ## `chat_ask` and `request_id`
 
 - Prefer `chat_ask` for a single Q&A in the live UI.
