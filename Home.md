@@ -8,8 +8,14 @@ Chat Export ships as **three public repos** (extension, server, dashboard). Depl
 
 Optional integrations (Cursor, Open WebUI, local LLMs such as Bonsai-27B) are **external MCP clients** only; no agent code is vendored into this product.
 
+## Use cases
+
+Practical patterns for the extension + local MCP bridge — Obsidian second brain, bake-offs, research agents, datasets, session experiments, and the “content farm” pipe (with ToS warnings): **[Use cases](Use-Cases)** · [RU](Use-Cases-RU). Optional Bonsai example: [local LLM guide](Local-LLM-Bonsai-27B-Guide).
+
 | Page | Language |
 |------|----------|
+| [Use cases](Use-Cases) | EN |
+| [Сценарии использования](Use-Cases-RU) | RU |
 | [Installation and Quickstart](Installation-and-Quickstart) | EN |
 | [Установка и быстрый старт](Installation-and-Quickstart-RU) | RU |
 | [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment) | EN |

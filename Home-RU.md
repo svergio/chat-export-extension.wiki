@@ -8,8 +8,13 @@
 
 Cursor, Open WebUI и локальные LLM (например Bonsai-27B) — только **внешние MCP-клиенты**; код агентов в продукт не входит.
 
+## Сценарии использования
+
+Практические паттерны для расширения и локального MCP-моста — второй мозг в Obsidian, bake-off моделей, исследовательские агенты, датасеты, эксперименты с сессиями и «контент-ферма» (с предупреждениями про ToS): **[Сценарии использования](Use-Cases-RU)** · [EN](Use-Cases). Опциональный пример с Bonsai: [гайд по локальной LLM](Local-LLM-Bonsai-27B-Guide-RU).
+
 См. оглавление на [Home](Home) (EN/RU ссылки):
 
+- [Сценарии использования](Use-Cases-RU) ([EN](Use-Cases))
 - [Установка и быстрый старт](Installation-and-Quickstart-RU) ([EN](Installation-and-Quickstart))
 - [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) ([EN](Native-and-Kubernetes-Deployment))
 - [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) ([EN](Local-LLM-Bonsai-27B-Guide))
