@@ -14,6 +14,8 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 
 | Page | Language |
 |------|----------|
+| [Architecture](Architecture) | EN |
+| [Архитектура](Architecture-RU) | RU |
 | [Use cases](Use-Cases) | EN |
 | [Сценарии использования](Use-Cases-RU) | RU |
 | [Installation and Quickstart](Installation-and-Quickstart) | EN |
