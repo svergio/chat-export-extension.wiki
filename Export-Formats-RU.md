@@ -2,7 +2,9 @@
 
 Chat Export пишет **текущий** чат (не полный дамп аккаунта). Форматы: **Markdown**, **YAML**, **JSON**, **HTML**, **PDF**. Несколько форматов сразу можно сложить в **папку** или **zip**. Имена файлов: `{platform}-{title}-{date}.{ext}`.
 
-Эта страница — **семантический контракт** вывода: роли, метаданные, источники и тела сообщений — чтобы парсить файлы или кормить vault / distill.
+**Схемы** (`name/version`) задают форму текста. Дефолт: [`chat-export/1`](Export-Schema-chat-export-1-RU). Альтернатива: [`sharegpt/1`](Export-Schema-sharegpt-1-RU). Выбор — в попапе расширения (Расширенные → Схемы экспорта); панель на странице только переключает форматы. MCP: опциональный `schema` у `chats_export` (сервер: `settings.exportSchema`).
+
+Эта страница — **семантический контракт** дефолтной схемы: роли, метаданные, источники и тела сообщений.
 
 ## Общая модель сообщения
 
@@ -144,12 +146,19 @@ messages:
 
 ---
 
+## Мини-страницы схем
+
+| Id | Страница |
+|----|----------|
+| `chat-export/1` (дефолт) | [Export-Schema-chat-export-1-RU](Export-Schema-chat-export-1-RU) |
+| `sharegpt/1` | [Export-Schema-sharegpt-1-RU](Export-Schema-sharegpt-1-RU) |
+
 ## Это *не*
 
 - Не bulk-ZIP OpenAI «скачать все чаты» / Conversations.json.
-- Не ShareGPT / Alpaca JSONL по умолчанию (конвертеры — возможное будущее; откройте issue, если нужно).
+- Не Alpaca JSONL (другая схема — issue или pack в `schemas/`).
 - Не гарантия, что каждый провайдер заполнит все мета-поля (разброс DOM/API).
 
 ## Фидбек
 
-Нужен другой канонический layout — [issues](https://github.com/svergio/chat-export-extension/issues) в chat-export-extension. Текущие дефолты MD/JSON остаются, пока не появится явно лучший формат.
+Нужен другой layout — [issues](https://github.com/svergio/chat-export-extension/issues) или новый schema pack (`schemas/README.md` / CONTRIBUTING). Дефолт остаётся `chat-export/1`.

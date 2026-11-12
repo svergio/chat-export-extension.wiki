@@ -2,7 +2,9 @@
 
 Chat Export writes the **current** chat (not a full account dump). Formats: **Markdown**, **YAML**, **JSON**, **HTML**, **PDF**. Multi-select can pack into a **folder** or **zip**. Filenames: `{platform}-{title}-{date}.{ext}`.
 
-This page is the **semantic contract** of the text you get — how roles, metadata, sources, and bodies are laid out so you can parse or feed vaults / distill pipelines.
+**Schemas** (`name/version`) control how that text is shaped. Default: [`chat-export/1`](Export-Schema-chat-export-1). Alternative: [`sharegpt/1`](Export-Schema-sharegpt-1). Pick default + per-format overrides in the extension popup (Advanced → Export schemas); the on-page bar still only toggles formats. MCP: optional `schema` on `chats_export` (server `settings.exportSchema`).
+
+This page is the **semantic contract** for the default schema — how roles, metadata, sources, and bodies are laid out so you can parse or feed vaults / distill pipelines.
 
 ## Shared message model
 
@@ -144,12 +146,19 @@ Selectable text (including Cyrillic), laid out from the same message stream — 
 
 ---
 
+## Schema minis
+
+| Id | Page |
+|----|------|
+| `chat-export/1` (default) | [Export-Schema-chat-export-1](Export-Schema-chat-export-1) |
+| `sharegpt/1` | [Export-Schema-sharegpt-1](Export-Schema-sharegpt-1) |
+
 ## What this is *not*
 
 - Not OpenAI’s bulk “download all chats” ZIP / Conversations.json shape.
-- Not ShareGPT / Alpaca JSONL by default (converters are a possible future — open an issue if you need them).
+- Not Alpaca JSONL (open an issue if you need another schema pack).
 - Not a guarantee that every provider fills every meta field (DOM/API variance).
 
 ## Feedback
 
-If you want a different canonical layout, open an issue on [chat-export-extension](https://github.com/svergio/chat-export-extension/issues). Current MD/JSON defaults stay until something clearly better lands.
+If you want a different layout, open an issue or add a schema pack (see extension `schemas/README.md` / CONTRIBUTING). Default remains `chat-export/1`.
