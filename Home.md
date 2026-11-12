@@ -6,11 +6,11 @@ Open stack for **owning your LLM chats**: Chrome extension (manual export), loca
 
 Chat Export ships as **three public repos** (extension, server, dashboard). Deploy **natively** (macOS / Linux / Windows), **Docker / Colima**, or **Kubernetes** (`deploy/k8s`). Browser automation uses the **MV3 extension** in your Chrome profile — **not** Chrome DevTools MCP and not a cloud relay.
 
-Optional integrations (Cursor, Open WebUI, local LLMs such as Bonsai-27B) are **external MCP clients** only; no agent code is vendored into this product.
+MCP clients are **external**; the product ships the extension, server, and dashboard only.
 
 ## Use cases
 
-Practical patterns for the extension + local MCP bridge — Obsidian second brain, bake-offs, research agents, datasets, session experiments, and the “content farm” pipe (with ToS warnings): **[Use cases](Use-Cases)** · [RU](Use-Cases-RU). Optional Bonsai example: [local LLM guide](Local-LLM-Bonsai-27B-Guide).
+Practical patterns for the extension + local MCP bridge — Obsidian second brain, bake-offs, research agents, datasets, session experiments, and the “content farm” pipe (with ToS warnings): **[Use cases](Use-Cases)** · [RU](Use-Cases-RU).
 
 | Page | Language |
 |------|----------|
@@ -24,8 +24,6 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 | [Установка и быстрый старт](Installation-and-Quickstart-RU) | RU |
 | [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment) | EN |
 | [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) | RU |
-| [Optional use case: local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) | EN |
-| [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) | RU |
 | [MCP tools and profiles](MCP-Tools-and-Profiles) | EN |
 | [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) | RU |
 | [Supported platforms](Supported-Platforms) | EN |
