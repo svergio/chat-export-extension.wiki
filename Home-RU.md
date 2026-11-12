@@ -26,7 +26,7 @@ Cursor, Open WebUI и локальные LLM (например Bonsai-27B) — �
 
 **Репозитории:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
 
-**Каталоги MCP:** [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) · [Glama (`svergio/chat-export-server`)](https://glama.ai/mcp/servers/svergio/chat-export-server)
+**Каталоги MCP:** [![MCP Servers](https://img.shields.io/badge/MCP_Servers-listed-2563eb)](https://mcpservers.org/ru/) · [![Glama MCP score](https://glama.ai/mcp/servers/svergio/chat-export-server/badges/score.svg)](https://glama.ai/mcp/servers/svergio/chat-export-server)
 
 **Правовая информация и двухступенчатое соглашение (ToS):** использование стека регулируется двухуровневым соглашением (`LEGAL.md` в репозиториях):
 1. **Базовое соглашение (General Legal / Account Ban Risk ToS)** — ручной экспорт и локальное хранение; пользователь самостоятельно отвечает за соблюдение правил платформ и риски блокировки аккаунта.

@@ -35,7 +35,7 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 
 **Repos:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
 
-**MCP Registries:** [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) · [Glama (`svergio/chat-export-server`)](https://glama.ai/mcp/servers/svergio/chat-export-server)
+**MCP Registries:** [![MCP Servers](https://img.shields.io/badge/MCP_Servers-listed-2563eb)](https://mcpservers.org/ru/) · [![Glama MCP score](https://glama.ai/mcp/servers/svergio/chat-export-server/badges/score.svg)](https://glama.ai/mcp/servers/svergio/chat-export-server)
 
 **Legal & Two-Tier ToS:** Using this stack is subject to a two-tier Terms of Service enforced in the extension and server (`LEGAL.md` in each repository):
 1. **General Legal / Account Ban Risk ToS** — user-initiated export and local archival; you remain solely responsible for compliance with each AI provider's Terms of Service and account safety.
