@@ -1,28 +1,32 @@
 # Форматы экспорта — как выглядит текст
 
-Chat Export пишет **текущий** чат (не полный дамп аккаунта). Форматы: **Markdown**, **YAML**, **JSON**, **HTML**, **PDF**. Несколько форматов сразу — в **папку** или **zip**. Имена файлов: `{platform}-{title}-{date}.{ext}`.
+Chat Export пишет **текущий** чат (не полный дамп аккаунта). Форматы: **Markdown**, **YAML**, **JSON**, **HTML**, **PDF**. Несколько форматов сразу можно сложить в **папку** или **zip**. Имена файлов: `{platform}-{title}-{date}.{ext}`.
 
-Здесь **семантика вывода** — роли, метаданные, источники и тело сообщений — чтобы парсить или кормить vault / distill.
+Эта страница — **семантический контракт** вывода: роли, метаданные, источники и тела сообщений — чтобы парсить файлы или кормить vault / distill.
 
 ## Общая модель сообщения
+
+Каждый ход примерно такой:
 
 | Поле | Смысл |
 |------|--------|
 | `role` | Логическая роль: `user`, `assistant` или slug провайдера |
-| `role_tag` / маркер роли | Тег в MD-фенсах и в JSON — `user`, `assistant`, `chatgpt`, `grok`, `claude`, … |
-| `text` | Тело (DOM → `htmlToMarkdown`) |
+| `role_tag` / маркер роли | Тег в MD-фенсах и в JSON (`role_tag`) — например `user`, `assistant`, `chatgpt`, `grok`, `claude`, … |
+| `text` | Тело сообщения как Markdown-подобный текст (DOM → `htmlToMarkdown`) |
 | `links` | Опционально `[{ text, href }]` |
-| `sources` | Опционально цитаты `[{ title, url }]` |
+| `sources` | Опционально цитаты `[{ title, url }]` (поиск / grounding) |
 
-**Мета** (если есть): `platform`, `url`, `title`, `exported` / `exported_at`, `chat_id`, `model`, `user_name`, `user_handle`, `user_email`.
+**Мета** (если доступны): `platform`, `url`, `title`, `exported` / `exported_at`, `chat_id`, `model`, `user_name`, `user_handle`, `user_email`.
 
 ---
 
 ## Markdown (`.md`) — фенсы под парсинг
 
-1. **Один system-фенс** — info `md`, первая строка `sys`, дальше `ключ: значение`.
-2. **Каждое сообщение** — пустой фенс с меткой роли и двоеточием (`user:`, `assistant:`, …), пустая строка, затем тело.
-3. **Опционально sources** — метка `sources`, нумерованные Markdown-ссылки.
+Рассчитано на простой сплиттер по блокам `` ```md ``.
+
+1. **Один system-фенс** — язык `md`, первая строка метки `sys`, дальше строки `ключ: значение`.
+2. **Каждое сообщение** — пустой фенс, внутри метка роли с двоеточием (`user:`, `assistant:`, `chatgpt:`, …), затем пустая строка и тело.
+3. **Опциональный фенс sources** — метка `sources`, нумерованные Markdown-ссылки.
 
 Пример:
 
@@ -55,11 +59,20 @@ sources
 ```
 ````
 
-**Как парсить MD:** блоки с info `md` → первая строка = метка → остальное payload; текст между маркером роли и следующим фенсом = тело. Код внутри ответа — обычные `` ```lang ``.
+**Как парсить MD**
+
+1. Найти fenced-блоки с info-строкой `md`.
+2. Первая строка внутри фенса = метка (`sys`, `user:`, `sources`, …).
+3. Остальные строки = payload (`sys` / `sources`) или пусто для маркеров роли.
+4. Текст **между** маркером роли и следующим фенсом = тело сообщения.
+
+Код внутри ответа — обычные `` ```lang `` (из HTML чата), не маркеры ролей `md`.
 
 ---
 
 ## JSON (`.json`) — `schema: chat-export/1`
+
+Стабильный машинный формат. Pretty-print, перевод строки в конце.
 
 ```json
 {
@@ -88,22 +101,55 @@ sources
 }
 ```
 
-Сначала проверяйте `schema === "chat-export/1"`. Для UI — `role_tag`, для фильтра — `role`. Пустые опциональные поля не пишутся.
+- Парсеры начинайте с проверки `schema === "chat-export/1"`.
+- Для отображения предпочитайте `role_tag`; для грубого фильтра — `role`.
+- Пустые опциональные поля **не пишутся** (не `null`).
 
 ---
 
-## YAML / HTML / PDF
+## YAML (`.yaml`)
 
-- **YAML** — те же мета-ключи + `messages:` с `text: |` и опциональными `links` / `sources`.
-- **HTML** — `<article>`, мета в `<dl>`, сообщения в `<section data-role="…">`.
-- **PDF** — выделяемый текст (в т.ч. кириллица), не скриншот; для автопарсинга хуже JSON/MD.
+Те же мета-ключи, что у JSON (без `schema`). Дальше список `messages:`:
 
-## Это не
+```yaml
+platform: chatgpt
+url: https://chatgpt.com/c/…
+title: Bake-off notes
+exported_at: 2026-11-12T05:00:00.000Z
+messages:
+  - role: user
+    text: |
+      What is the capital of France?
+  - role: assistant
+    text: |
+      Paris.
+    sources:
+      - title: Wikipedia
+        url: https://en.wikipedia.org/wiki/Paris
+```
 
-- Не bulk-ZIP OpenAI Conversations.json.
-- Не ShareGPT / Alpaca JSONL по умолчанию (конвертеры — по запросу в issues).
-- Не гарантия заполнения всех мета-полей на каждом провайдере.
+Многострочные тела — YAML block scalar (`text: |`).
+
+---
+
+## HTML (`.html`)
+
+Отдельный документ: `<article>` с `<header>` + `<dl>` метаданных, затем `<section data-role="…">` на каждое сообщение (`<h2>` заголовок роли, тело из Markdown, опционально Sources `<ol>`). Встроен CSS, удобный для печати.
+
+---
+
+## PDF (`.pdf`)
+
+Выделяемый текст (включая кириллицу) из того же потока сообщений — **не** скриншот. Удобно шарить; для автопарсинга хуже, чем JSON/MD.
+
+---
+
+## Это *не*
+
+- Не bulk-ZIP OpenAI «скачать все чаты» / Conversations.json.
+- Не ShareGPT / Alpaca JSONL по умолчанию (конвертеры — возможное будущее; откройте issue, если нужно).
+- Не гарантия, что каждый провайдер заполнит все мета-поля (разброс DOM/API).
 
 ## Фидбек
 
-Нужен другой канон — [issues](https://github.com/svergio/chat-export-extension/issues). Текущие MD/JSON остаются дефолтом, пока не появится явно лучший формат.
+Нужен другой канонический layout — [issues](https://github.com/svergio/chat-export-extension/issues) в chat-export-extension. Текущие дефолты MD/JSON остаются, пока не появится явно лучший формат.

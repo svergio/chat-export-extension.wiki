@@ -1,8 +1,8 @@
 # Участие в разработке
 
-Полная инструкция (таблицы файлов для платформ и языков): **[CONTRIBUTING.md](https://github.com/svergio/chat-export-extension/blob/main/CONTRIBUTING.md)** (англ., в репозитории extension).
+Полная инструкция (таблицы файлов для платформ и языков): **[CONTRIBUTING.ru.md](https://github.com/svergio/chat-export-extension/blob/main/CONTRIBUTING.ru.md)** в репозитории extension ([EN](https://github.com/svergio/chat-export-extension/blob/main/CONTRIBUTING.md)).
 
-English: [Contributing](Contributing).
+English wiki stub: [Contributing](Contributing).
 
 ## Кратко
 
