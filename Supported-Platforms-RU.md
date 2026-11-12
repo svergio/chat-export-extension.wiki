@@ -1,6 +1,6 @@
 # Поддерживаемые платформы
 
-Закрыто и выпущено в релизе расширения **v2.0.3+** — **восемь** веб-провайдеров (`chatgpt`, `grok`, `grok-x`, `copilot`, `claude`, `qwen`, `deepseek`, `perplexity`; панель экспорта + полный цикл MCP при подключённом сервере). **Gemini в стек не входит.**
+Закрыто в релизе **v2.0.6** (нативный UI барa, папка по умолчанию, блок «Настройки экспорта») — **восемь** веб-провайдеров (`chatgpt`, `grok`, `grok-x`, `copilot`, `claude`, `qwen`, `deepseek`, `perplexity`; панель экспорта + полный цикл MCP при подключённом сервере). **Gemini в стек не входит.**
 
 | Платформа (`id`) | Статус | Хосты | Экспорт | MCP | Заметки |
 |------------------|--------|-------|---------|-----|---------|
@@ -12,6 +12,21 @@
 | **Qwen** (`qwen`) | Shipped (v2.0.3+) | `chat.qwen.ai` | то же | то же | Блоки reasoning в экспорте |
 | **DeepSeek** (`deepseek`) | Shipped (v2.0.3+) | `chat.deepseek.com` | то же | то же | DeepThink / Search в композере |
 | **Perplexity** (`perplexity`) | Shipped (v2.0.3+) | `perplexity.ai`, `www.perplexity.ai` | то же | то же | Источники в экспорте |
+
+## Галереи провайдеров (2.0.6)
+
+| Платформа | Страница |
+|-----------|----------|
+| ChatGPT | [Provider-ChatGPT-RU](Provider-ChatGPT-RU) |
+| Grok | [Provider-Grok-RU](Provider-Grok-RU) |
+| X Grok | [Provider-X-Grok-RU](Provider-X-Grok-RU) |
+| Claude | [Provider-Claude-RU](Provider-Claude-RU) |
+| Copilot | [Provider-GitHub-Copilot-RU](Provider-GitHub-Copilot-RU) |
+| Qwen | [Provider-Qwen-RU](Provider-Qwen-RU) |
+| DeepSeek | [Provider-DeepSeek-RU](Provider-DeepSeek-RU) |
+| Perplexity | [Provider-Perplexity-RU](Provider-Perplexity-RU) |
+
+Сохранение: [Сохранение и Shift](Saving-and-Shift-Modes-RU).
 
 ## Roadmap (не в релизе)
 

@@ -30,6 +30,10 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 | [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) | RU |
 | [Supported platforms](Supported-Platforms) | EN |
 | [Поддерживаемые платформы](Supported-Platforms-RU) | RU |
+| [Saving and Shift modes (v2.0.6)](Saving-and-Shift-Modes) | EN |
+| [Сохранение и Shift (v2.0.6)](Saving-and-Shift-Modes-RU) | RU |
+| Provider galleries ([ChatGPT](Provider-ChatGPT), [Grok](Provider-Grok), [X Grok](Provider-X-Grok), [Claude](Provider-Claude), [Copilot](Provider-GitHub-Copilot), [Qwen](Provider-Qwen), [DeepSeek](Provider-DeepSeek), [Perplexity](Provider-Perplexity)) | EN |
+| Галереи провайдеров ([RU index](Supported-Platforms-RU#галереи-провайдеров-206)) | RU |
 | [Dashboard and security](Dashboard-and-Security) | EN |
 | [Дашборд и безопасность](Dashboard-and-Security-RU) | RU |
 | [FAQ and troubleshooting](FAQ-and-Troubleshooting) | EN |

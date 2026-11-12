@@ -22,6 +22,7 @@ Cursor, Open WebUI и локальные LLM (например Bonsai-27B) — �
 - [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) ([EN](Local-LLM-Bonsai-27B-Guide))
 - [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) ([EN](MCP-Tools-and-Profiles))
 - [Поддерживаемые платформы](Supported-Platforms-RU) ([EN](Supported-Platforms))
+- [Сохранение и Shift (v2.0.6)](Saving-and-Shift-Modes-RU) ([EN](Saving-and-Shift-Modes))
 - [Дашборд и безопасность](Dashboard-and-Security-RU) ([EN](Dashboard-and-Security))
 - [FAQ и решение проблем](FAQ-and-Troubleshooting-RU) ([EN](FAQ-and-Troubleshooting))
 - [Участие в разработке](Contributing-RU) ([EN](Contributing))

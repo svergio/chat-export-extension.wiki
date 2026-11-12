@@ -1,6 +1,21 @@
 # Supported platforms
 
-Shipped and closed in extension **v2.0.3+** (export bar + full 8-provider MCP bridge when server connected). **Eight** web providers (`chatgpt`, `grok`, `grok-x`, `copilot`, `claude`, `qwen`, `deepseek`, `perplexity`); no Gemini in this stack.
+Shipped and closed in extension **v2.0.6** (native-parity export bar, default save folder, Export settings drawer). **Eight** web providers (`chatgpt`, `grok`, `grok-x`, `copilot`, `claude`, `qwen`, `deepseek`, `perplexity`); no Gemini in this stack.
+
+## Provider UI galleries (screenshots + GIF)
+
+| Platform | Wiki page |
+|----------|-----------|
+| ChatGPT | [Provider-ChatGPT](Provider-ChatGPT) |
+| Grok | [Provider-Grok](Provider-Grok) |
+| X Grok | [Provider-X-Grok](Provider-X-Grok) |
+| Claude | [Provider-Claude](Provider-Claude) |
+| GitHub Copilot | [Provider-GitHub-Copilot](Provider-GitHub-Copilot) |
+| Qwen | [Provider-Qwen](Provider-Qwen) |
+| DeepSeek | [Provider-DeepSeek](Provider-DeepSeek) |
+| Perplexity | [Provider-Perplexity](Provider-Perplexity) |
+
+Saving: [Saving and Shift modes](Saving-and-Shift-Modes).
 
 | Platform (`id`) | Status | Hosts | Export | MCP ops | Notes |
 |-----------------|--------|-------|--------|---------|-------|

@@ -24,6 +24,10 @@ Browser offline or tab closed. Reconnect extension; job lanes resume on reconnec
 
 Often after aggressive cache wipe or stale conversation URL. Open a fresh `/i/grok` thread, retry `chat_ask` or UI create; see open issue on grok-x submit.
 
+## Every export asks where to save
+
+**v2.0.6+** uses a remembered folder (File System Access). Open popup **Export settings**, choose a default folder once, or allow **Restore access** after reloading the extension (`prompt`). If the API is unsupported, Chrome Downloads is used — disable Chrome setting “Always ask where to save each file”. Details: [Saving and Shift modes](Saving-and-Shift-Modes).
+
 ## Export empty or partial
 
 Wait for the assistant message to finish rendering. For long threads use `chat_cache_sync` then `chats_export`.
