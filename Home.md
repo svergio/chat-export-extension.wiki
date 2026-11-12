@@ -6,11 +6,20 @@ Open stack for **owning your LLM chats**: Chrome extension (manual export), loca
 
 Chat Export ships as **three public repos** (extension, server, dashboard). Deploy **natively** (macOS / Linux / Windows), **Docker / Colima**, or **Kubernetes** (`deploy/k8s`). Browser automation uses the **MV3 extension** in your Chrome profile — **not** Chrome DevTools MCP and not a cloud relay.
 
-MCP clients are **external**; the product ships the extension, server, and dashboard only.
+## Who it’s for / MCP clients
+
+Chat Export is for archiving and automating **web** chat UIs you already use. Wire the local MCP server to clients you choose — no agent runtime is bundled:
+
+| Client | Role |
+|--------|------|
+| **Cursor** | IDE agent + MCP (Chrome extension + MCP; marketplace listing pending approval) |
+| **Claude Desktop** | Anthropic MCP client (extension submission in progress) |
+| **LangChain** | Orchestrate a local OpenAI-compatible model that calls Chat Export tools |
+| **Other** | Any Streamable HTTP MCP client at `http://127.0.0.1:8765/mcp` |
 
 ## Use cases
 
-Practical patterns for the extension + local MCP bridge — Obsidian second brain, bake-offs, research agents, datasets, session experiments, and the “content farm” pipe (with ToS warnings): **[Use cases](Use-Cases)** · [RU](Use-Cases-RU).
+Practical patterns for the extension + local MCP bridge — Obsidian second brain, bake-offs, research agents, datasets, session experiments, and the “content farm” pipe (with ToS warnings): **[Use cases](Use-Cases)** · [RU](Use-Cases-RU). Optional walkthrough: [local LLM via LangChain](Local-LLM-Bonsai-27B-Guide) (Bonsai-27B is one example stack).
 
 | Page | Language |
 |------|----------|
@@ -24,6 +33,8 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 | [Установка и быстрый старт](Installation-and-Quickstart-RU) | RU |
 | [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment) | EN |
 | [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) | RU |
+| [Local LLM via LangChain (guide)](Local-LLM-Bonsai-27B-Guide) | EN |
+| [Локальная LLM через LangChain (гайд)](Local-LLM-Bonsai-27B-Guide-RU) | RU |
 | [MCP tools and profiles](MCP-Tools-and-Profiles) | EN |
 | [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) | RU |
 | [Supported platforms](Supported-Platforms) | EN |

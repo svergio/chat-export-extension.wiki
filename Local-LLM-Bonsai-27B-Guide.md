@@ -1,12 +1,14 @@
-# Optional use case: local LLM + Bonsai-27B
+# Local LLM via LangChain (optional use case)
 
-> **Product scope:** Chat Export is a **standalone** stack — Chrome MV3 extension + `chat-export-server` (+ optional dashboard). It automates your **logged-in** provider tabs via the extension bridge. **No** Chrome DevTools MCP (CDT), **no** vendored agent code, and **no** dependency on BibLLMsteak, NodeRed, or Open WebUI. Everything below is an **optional example** of wiring an **external** MCP client (Cursor, Claude Desktop, Open WebUI, or a local OpenAI-compatible runtime) to `http://127.0.0.1:8765/mcp`.
+> **Filename note:** this page keeps the historical slug `Local-LLM-Bonsai-27B-Guide` so older links work. **Bonsai-27B** was one maintainer example of a local OpenAI-compatible stack; the same pattern applies to **LangChain MCP**, any `/v1` local server, or cloud MCP clients.
+>
+> **Product scope:** Chat Export is a **standalone** stack — Chrome MV3 extension + `chat-export-server` (+ optional dashboard). It automates your **logged-in** provider tabs via the extension bridge. **No** Chrome DevTools MCP (CDT) and **no** vendored agent code. Everything below is an **optional example** of wiring an **external** MCP client (**Cursor**, **Claude Desktop**, **LangChain**, or a local OpenAI-compatible runtime) to `http://127.0.0.1:8765/mcp`.
 
 ---
 
 ## Example: “local brain + web council”
 
-A fast private local model such as **Bonsai-27B** (oMLX on Apple Silicon, or any local `/v1` server) can act as orchestrator while **Chat Export** handles browser-side list/export/ask on eight web UIs. You bring your own agent runtime; Chat Export does not ship one.
+A fast private local model (any OpenAI-compatible `/v1` server — **LangChain** agents are the usual glue, or an optional stack such as **Bonsai-27B** on oMLX) can act as orchestrator while **Chat Export** handles browser-side list/export/ask on eight web UIs. You bring your own agent runtime; Chat Export does not ship one.
 
 Typical benefits of this pattern:
 
@@ -21,8 +23,8 @@ Typical benefits of this pattern:
 ```mermaid
 flowchart LR
   subgraph Local["Your machine"]
-    LLM["Local LLM\n(e.g. Bonsai-27B :8000/v1)"]
-    Client["Any MCP client\n(Cursor, Open WebUI, custom agent)"]
+    LLM["Local LLM\n(OpenAI-compatible :8000/v1)"]
+    Client["MCP client\n(Cursor, Claude, LangChain)"]
     Server["chat-export-server\n127.0.0.1:8765/mcp"]
   end
 
@@ -55,6 +57,14 @@ flowchart LR
   }
 }
 ```
+
+### Claude Desktop (example)
+
+Add the same Streamable HTTP URL and `Authorization: Bearer cem_…` in Claude Desktop MCP settings (or your Claude extension manifest when distributing). Chat Export does not ship Claude config; you point Claude at `http://127.0.0.1:8765/mcp` after `chat-export-server` is running.
+
+### LangChain / local agent (example)
+
+Register Chat Export as an MCP tool source in **your** LangChain (or LangGraph) agent config using the same URL and token. The local model’s OpenAI-compatible base URL stays in **your** agent repo — Chat Export only exposes browser automation on localhost.
 
 ### Generic Streamable HTTP MCP
 

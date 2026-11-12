@@ -6,11 +6,20 @@
 
 Три публичных репозитория (extension, server, dashboard). Деплой **нативно** (macOS / Linux / Windows), **Docker / Colima** или **Kubernetes** (`deploy/k8s`). Автоматизация браузера — через **расширение MV3** в вашем профиле Chrome, **без** Chrome DevTools MCP и без облачного реле.
 
-MCP-клиенты **внешние**; в продукте — расширение, сервер и дашборд.
+## Кому подходит / MCP-клиенты
+
+Архивация и автоматизация **веб**-чатов в вашей сессии Chrome. MCP-клиент подключаете вы — рантайм агентов в продукт не входит:
+
+| Клиент | Роль |
+|--------|------|
+| **Cursor** | Агент в IDE + MCP (расширение Chrome + MCP; листинг в маркетплейсе на согласовании) |
+| **Claude Desktop** | MCP-клиент Anthropic (подача расширения в процессе) |
+| **LangChain** | Локальная OpenAI-совместимая модель, вызывающая инструменты Chat Export |
+| **Другие** | Любой Streamable HTTP MCP на `http://127.0.0.1:8765/mcp` |
 
 ## Сценарии использования
 
-Практические паттерны для расширения и локального MCP-моста — второй мозг в Obsidian, bake-off моделей, исследовательские агенты, датасеты, эксперименты с сессиями и «контент-ферма» (с предупреждениями про ToS): **[Сценарии использования](Use-Cases-RU)** · [EN](Use-Cases).
+Практические паттерны для расширения и локального MCP-моста — второй мозг в Obsidian, bake-off моделей, исследовательские агенты, датасеты, эксперименты с сессиями и «контент-ферма» (с предупреждениями про ToS): **[Сценарии использования](Use-Cases-RU)** · [EN](Use-Cases). Опциональный гайд: [локальная LLM через LangChain](Local-LLM-Bonsai-27B-Guide-RU) (Bonsai-27B — лишь пример стека).
 
 См. оглавление на [Home](Home) (EN/RU ссылки):
 
@@ -19,6 +28,7 @@ MCP-клиенты **внешние**; в продукте — расширен�
 - [Сценарии использования](Use-Cases-RU) ([EN](Use-Cases))
 - [Установка и быстрый старт](Installation-and-Quickstart-RU) ([EN](Installation-and-Quickstart))
 - [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) ([EN](Native-and-Kubernetes-Deployment))
+- [Локальная LLM через LangChain (гайд)](Local-LLM-Bonsai-27B-Guide-RU) ([EN](Local-LLM-Bonsai-27B-Guide))
 - [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) ([EN](MCP-Tools-and-Profiles))
 - [Поддерживаемые платформы](Supported-Platforms-RU) ([EN](Supported-Platforms))
 - [Сохранение и Shift (v2.0.6)](Saving-and-Shift-Modes-RU) ([EN](Saving-and-Shift-Modes))

@@ -1,6 +1,6 @@
 # Use cases
 
-> **What Chat Export is:** the **Chrome MV3 extension** plus **local MCP server** at `http://127.0.0.1:8765/mcp`. It drives **your logged-in** provider tabs (Claude, ChatGPT, Grok, etc.) — list, export, ask — through the extension bridge. **Not** bundled Obsidian, Cursor, Bonsai, or Open WebUI: those are optional **external** MCP clients you wire yourself. See [Home](Home) for product scope.
+> **What Chat Export is:** the **Chrome MV3 extension** plus **local MCP server** at `http://127.0.0.1:8765/mcp`. It drives **your logged-in** provider tabs (Claude, ChatGPT, Grok, etc.) — list, export, ask — through the extension bridge. **Not** bundled Obsidian, Cursor, Claude Desktop, or local LLM stacks: those are optional **external** MCP clients you wire yourself. See [Home](Home) for product scope.
 
 ## At a glance
 
@@ -15,7 +15,7 @@
 
 **Tools you'll touch (conceptually):** `chat_ask`; `chats_list` / `chats_get` / `chats_export`; async lanes via `jobs_enqueue`, `jobs_status`, `jobs_list`. Details: [MCP tools and profiles](MCP-Tools-and-Profiles).
 
-**One optional second-brain example client:** [local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) — pattern only; not required.
+**One optional orchestrator example:** [local LLM via LangChain](Local-LLM-Bonsai-27B-Guide) — pattern only; not required.
 
 ---
 
@@ -23,7 +23,7 @@
 
 You already have a vault, templates, and whatever ritual keeps your notes from rotting. Chat Export does **not** ship Obsidian integration. It ships **access to the answers sitting in provider UIs you're already logged into**.
 
-**Pattern:** any local MCP client that can create or append Obsidian notes (Cursor agent, Claude Desktop, a small script, your cousin's NodeRed flow — your problem) calls Chat Export to **`chat_ask`** or **`chats_export`**, then writes markdown into the vault. The extension talks to the **real tab**; your vault tooling stays external.
+**Pattern:** any local MCP client that can create or append Obsidian notes (Cursor agent, Claude Desktop, a small script, LangChain automation — your problem) calls Chat Export to **`chat_ask`** or **`chats_export`**, then writes markdown into the vault. The extension talks to the **real tab**; your vault tooling stays external.
 
 **Why bother:** copy-paste from five chat sites is a second job. One MCP endpoint, multiple providers, exports land where **your** automation puts them.
 
@@ -98,5 +98,5 @@ Read **`LEGAL.md`** and Tier 2 opt-in before you automate. If your use case make
 ## Related
 
 - [MCP tools and profiles](MCP-Tools-and-Profiles) — `full` vs `small` profiles, `chat_ask`, jobs, cache.
-- [Optional: local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) — one example of an external orchestrator + Chat Export “web council.”
+- [Local LLM via LangChain](Local-LLM-Bonsai-27B-Guide) — one example of an external orchestrator + Chat Export “web council” (Bonsai-27B noted as optional stack inside).
 - [RU: сценарии использования](Use-Cases-RU)
