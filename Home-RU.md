@@ -15,6 +15,7 @@ Cursor, Open WebUI и локальные LLM (например Bonsai-27B) — �
 См. оглавление на [Home](Home) (EN/RU ссылки):
 
 - [Архитектура](Architecture-RU) ([EN](Architecture))
+- [Форматы экспорта (семантика текста)](Export-Formats-RU) ([EN](Export-Formats))
 - [Сценарии использования](Use-Cases-RU) ([EN](Use-Cases))
 - [Установка и быстрый старт](Installation-and-Quickstart-RU) ([EN](Installation-and-Quickstart))
 - [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) ([EN](Native-and-Kubernetes-Deployment))

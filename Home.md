@@ -16,6 +16,8 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 |------|----------|
 | [Architecture](Architecture) | EN |
 | [Архитектура](Architecture-RU) | RU |
+| [Export formats (text semantics)](Export-Formats) | EN |
+| [Форматы экспорта (семантика текста)](Export-Formats-RU) | RU |
 | [Use cases](Use-Cases) | EN |
 | [Сценарии использования](Use-Cases-RU) | RU |
 | [Installation and Quickstart](Installation-and-Quickstart) | EN |
