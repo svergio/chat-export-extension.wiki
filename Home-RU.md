@@ -2,8 +2,29 @@
 
 Локальный стек для **своих чатов с LLM**: расширение Chrome (ручной экспорт), MCP-сервер на `127.0.0.1:8765`, опциональный дашборд.
 
-См. оглавление на [Home](Home) (EN/RU ссылки).
+## Автономный продукт
+
+Три публичных репозитория (extension, server, dashboard). Деплой **нативно** (macOS / Linux / Windows), **Docker / Colima** или **Kubernetes** (`deploy/k8s`). Автоматизация браузера — через **расширение MV3** в вашем профиле Chrome, **без** Chrome DevTools MCP и без облачного реле.
+
+Cursor, Open WebUI и локальные LLM (например Bonsai-27B) — только **внешние MCP-клиенты**; код агентов в продукт не входит.
+
+См. оглавление на [Home](Home) (EN/RU ссылки):
+
+- [Установка и быстрый старт](Installation-and-Quickstart-RU) ([EN](Installation-and-Quickstart))
+- [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) ([EN](Native-and-Kubernetes-Deployment))
+- [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) ([EN](Local-LLM-Bonsai-27B-Guide))
+- [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) ([EN](MCP-Tools-and-Profiles))
+- [Поддерживаемые платформы](Supported-Platforms-RU) ([EN](Supported-Platforms))
+- [Дашборд и безопасность](Dashboard-and-Security-RU) ([EN](Dashboard-and-Security))
+- [FAQ и решение проблем](FAQ-and-Troubleshooting-RU) ([EN](FAQ-and-Troubleshooting))
+- [Участие в разработке](Contributing-RU) ([EN](Contributing))
 
 **Репозитории:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
+
+**Каталоги MCP:** [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) · [Glama (`svergio/chat-export-server`)](https://glama.ai/mcp/servers/svergio/chat-export-server)
+
+**Правовая информация и двухступенчатое соглашение (ToS):** использование стека регулируется двухуровневым соглашением (`LEGAL.md` в репозиториях):
+1. **Базовое соглашение (General Legal / Account Ban Risk ToS)** — ручной экспорт и локальное хранение; пользователь самостоятельно отвечает за соблюдение правил платформ и риски блокировки аккаунта.
+2. **Расширенный режим MCP (Advanced MCP Mode ToS)** — требует отдельного подтверждения перед включением моста и автоматизации (`chat_ask`, `chats_create`, `chats_send`, `chats_delete`), так как автоматические действия несут повышенный риск лимитов и ограничений со стороны провайдеров.
 
 **Поддержка:** [DonationAlerts](https://www.donationalerts.com/r/svwergio_mel)

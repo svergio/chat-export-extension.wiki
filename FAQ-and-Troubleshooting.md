@@ -30,7 +30,7 @@ Wait for the assistant message to finish rendering. For long threads use `chat_c
 
 ## Dashboard blank after update
 
-Rebuild dashboard, rsync `public/` into `chat-export-server/dashboard/public/`, restart server (`ensure-daemon.mjs --force-restart` in dev setups).
+Rebuild dashboard, copy `public/` into `chat-export-server/dashboard/public/`, restart `chat-export-server`.
 
 ## Legal
 

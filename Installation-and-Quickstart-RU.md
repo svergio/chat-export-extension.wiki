@@ -1,5 +1,7 @@
 # Установка и быстрый старт
 
+Chat Export **автономен**: экспорт только расширением — без сервера. Для MCP — `chat-export-server` на `127.0.0.1` и опционально дашборд. **Не нужны** Chrome DevTools MCP и встроенные агенты.
+
 ## 1. Расширение (Chrome)
 
 1. Клонируйте [chat-export-extension](https://github.com/svergio/chat-export-extension), выполните `npm run build`.
@@ -84,8 +86,6 @@ curl -sS http://127.0.0.1:8765/health
 
 Данные — том Compose → `/data` в контейнере. Остановите контейнеры, если порт `8765` нужен локальному демону. Отдельный nginx-фронт: README сервера и [дашборда](https://github.com/svergio/chat-export-dashboard) + `docker-compose.yml`.
 
-Демон сопровождения: `tmp-scripts/ensure-daemon.mjs` — порт `8765`, опция `--sync-mcp-json` для `.cursor/mcp.json`.
-
 ### Cursor MCP
 
 ```json
@@ -104,3 +104,16 @@ curl -sS http://127.0.0.1:8765/health
 ### Вход в дашборд
 
 URL: `http://127.0.0.1:8765/dashboard/`. Логин/пароль из `config.json` (`admin` / `changeme` по умолчанию). Bearer `cem_` сюда не подставляется — отдельный секрет для MCP.
+
+## Фоновый деплой и связка с локальными LLM
+
+- **Нативный автозапуск, Docker и Kubernetes:** см. [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) (`launchd` на macOS, `systemd --user` на Linux, Планировщик задач Windows / NSSM / PM2, Colima/Docker и `deploy/k8s`).
+- **Опциональный сценарий — локальная LLM:** см. [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) — подключение **внешнего** MCP-клиента (например Bonsai-27B через oMLX) к `http://127.0.0.1:8765/mcp`.
+- **Каталоги MCP:** сервер опубликован на [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) и [Glama](https://glama.ai/mcp/servers/svergio/chat-export-server).
+
+## Двухуровневое соглашение (Two-Tier ToS и `LEGAL.md`)
+
+В расширении и сервере действует двухступенчатое подтверждение условий (`LEGAL.md`):
+
+1. **General Legal / Account Ban Risk ToS (Базовое соглашение)** — принимается при использовании расширения и ручном экспорте; пользователь осознаёт риски нарушения правил сторонних платформ и возможной блокировки аккаунта.
+2. **Advanced MCP Mode ToS (Расширенный режим MCP)** — отдельное согласие перед включением моста к серверу и автоматизации (`allowCreate`, `allowDestructive`, `chat_ask`), где риск срабатывания антибот-защиты и лимитов выше.

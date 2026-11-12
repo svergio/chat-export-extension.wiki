@@ -2,10 +2,20 @@
 
 Open stack for **owning your LLM chats**: Chrome extension (manual export), local MCP server (`127.0.0.1:8765`), optional admin dashboard.
 
+## Standalone product
+
+Chat Export ships as **three public repos** (extension, server, dashboard). Deploy **natively** (macOS / Linux / Windows), **Docker / Colima**, or **Kubernetes** (`deploy/k8s`). Browser automation uses the **MV3 extension** in your Chrome profile — **not** Chrome DevTools MCP and not a cloud relay.
+
+Optional integrations (Cursor, Open WebUI, local LLMs such as Bonsai-27B) are **external MCP clients** only; no agent code is vendored into this product.
+
 | Page | Language |
 |------|----------|
 | [Installation and Quickstart](Installation-and-Quickstart) | EN |
 | [Установка и быстрый старт](Installation-and-Quickstart-RU) | RU |
+| [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment) | EN |
+| [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) | RU |
+| [Optional use case: local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) | EN |
+| [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) | RU |
 | [MCP tools and profiles](MCP-Tools-and-Profiles) | EN |
 | [MCP: инструменты и профили](MCP-Tools-and-Profiles-RU) | RU |
 | [Supported platforms](Supported-Platforms) | EN |
@@ -18,5 +28,11 @@ Open stack for **owning your LLM chats**: Chrome extension (manual export), loca
 | [Участие в разработке](Contributing-RU) | RU |
 
 **Repos:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
+
+**MCP Registries:** [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) · [Glama (`svergio/chat-export-server`)](https://glama.ai/mcp/servers/svergio/chat-export-server)
+
+**Legal & Two-Tier ToS:** Using this stack is subject to a two-tier Terms of Service enforced in the extension and server (`LEGAL.md` in each repository):
+1. **General Legal / Account Ban Risk ToS** — user-initiated export and local archival; you remain solely responsible for compliance with each AI provider's Terms of Service and account safety.
+2. **Advanced MCP Mode ToS** — explicit opt-in required before enabling WebSocket bridge/automation (`chat_ask`, `chats_create`, `chats_send`, `chats_delete`); automated DOM/API actions carry heightened provider rate-limit or account suspension risk.
 
 **Support:** [DonationAlerts](https://www.donationalerts.com/r/svwergio_mel)
