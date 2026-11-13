@@ -8,7 +8,7 @@
 
 Вход администратора — отдельная сессия (не ключ `cem_`). Параметры см. `SECURITY.md` сервера.
 
-Тема светлая/тёмная/auto и **восемь** скинов провайдеров (как в попапе расширения): ChatGPT, Grok, Grok-X, Copilot, Claude, Qwen, DeepSeek, Perplexity.
+Тема светлая/тёмная/auto и **двенадцать** скинов провайдеров (как в попапе расширения): ChatGPT, Grok, Grok-X, Copilot, Claude, Qwen, DeepSeek, Perplexity, Kimi, Z.ai, MiniMax, JanitorAI.
 
 ## Безопасность
 
@@ -35,5 +35,5 @@
 ## Деплой, локальные LLM и каталоги MCP
 
 - [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) — автозапуск через `launchd` (macOS), `systemd --user` (Linux), Планировщик заданий Windows / NSSM / PM2, Docker/Colima и Kubernetes (`deploy/k8s`).
-- [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) — пример управления восьмью веб-платформами через **внешний** MCP-клиент.
+- [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) — пример управления MCP веб-платформами через **внешний** MCP-клиент.
 - Публикации в каталогах: [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) и [Glama (`svergio/chat-export-server`)](https://glama.ai/mcp/servers/svergio/chat-export-server).

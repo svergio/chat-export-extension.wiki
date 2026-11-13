@@ -4,7 +4,7 @@ Open stack for **owning your LLM chats**: Chrome extension (manual export), loca
 
 ## Standalone product
 
-Chat Export ships as **three public repos** (extension, server, dashboard). Deploy **natively** (macOS / Linux / Windows), **Docker / Colima**, or **Kubernetes** (`deploy/k8s`). Browser automation uses the **MV3 extension** in your Chrome profile — **not** Chrome DevTools MCP and not a cloud relay.
+Chat Export ships as **three public repos** (extension, server, dashboard). Deploy **natively** (macOS / Linux / Windows), with **Docker**, or on **Kubernetes** (`deploy/k8s`). Browser ops go through the **MV3 extension** in your Chrome profile over a local WebSocket bridge.
 
 ## Who it’s for / MCP clients
 
@@ -19,7 +19,7 @@ Chat Export is for archiving and automating **web** chat UIs you already use. Wi
 
 ## Use cases
 
-Practical patterns for the extension + local MCP bridge — Obsidian second brain, bake-offs, research agents, datasets, session experiments, and the “content farm” pipe (with ToS warnings): **[Use cases](Use-Cases)** · [RU](Use-Cases-RU). Optional walkthrough: [local LLM via LangChain](Local-LLM-Bonsai-27B-Guide) (Bonsai-27B is one example stack).
+Practical patterns for the extension + local MCP bridge: **[Use cases](Use-Cases)** · [RU](Use-Cases-RU). Optional: [local LLM as MCP client](Local-LLM-Bonsai-27B-Guide).
 
 | Page | Language |
 |------|----------|
@@ -41,8 +41,8 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 | [Поддерживаемые платформы](Supported-Platforms-RU) | RU |
 | [Saving and Shift modes (v2.0.6)](Saving-and-Shift-Modes) | EN |
 | [Сохранение и Shift (v2.0.6)](Saving-and-Shift-Modes-RU) | RU |
-| Provider galleries ([ChatGPT](Provider-ChatGPT), [Grok](Provider-Grok), [X Grok](Provider-X-Grok), [Claude](Provider-Claude), [Copilot](Provider-GitHub-Copilot), [Qwen](Provider-Qwen), [DeepSeek](Provider-DeepSeek), [Perplexity](Provider-Perplexity)) | EN |
-| Галереи провайдеров ([RU index](Supported-Platforms-RU#галереи-провайдеров-206)) | RU |
+| Provider galleries ([ChatGPT](Provider-ChatGPT), [Grok](Provider-Grok), [X Grok](Provider-X-Grok), [Claude](Provider-Claude), [Copilot](Provider-GitHub-Copilot), [Qwen](Provider-Qwen), [DeepSeek](Provider-DeepSeek), [Perplexity](Provider-Perplexity), [Kimi](Provider-Kimi), [Z.ai](Provider-Zai), [MiniMax](Provider-MiniMax), [JanitorAI](Provider-JanitorAI)) | EN |
+| Галереи провайдеров ([RU index](Supported-Platforms-RU#галереи-провайдеров-209)) | RU |
 | [Dashboard and security](Dashboard-and-Security) | EN |
 | [Дашборд и безопасность](Dashboard-and-Security-RU) | RU |
 | [FAQ and troubleshooting](FAQ-and-Troubleshooting) | EN |
@@ -52,7 +52,9 @@ Practical patterns for the extension + local MCP bridge — Obsidian second brai
 
 **Repos:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
 
-**MCP Registries:** [![MCP Servers](https://img.shields.io/badge/MCP_Servers-listed-2563eb)](https://mcpservers.org/ru/) · [![Glama MCP score](https://glama.ai/mcp/servers/svergio/chat-export-server/badges/score.svg)](https://glama.ai/mcp/servers/svergio/chat-export-server)
+**MCP Registries:** [![MCP Servers](https://img.shields.io/badge/MCP_Servers-listed-2563eb)](https://mcpservers.org/ru/) · [![Glama MCP score](https://glama.ai/mcp/servers/svergio/chat-export-server/badges/score.svg)](https://glama.ai/mcp/servers/svergio/chat-export-server) · [![Chat Export MCP server](https://mcprush.com/badge/chat-export-mcp/card.svg)](https://mcprush.com/to/chat-export-mcp?ref=badge)
+
+Listed on [Mcprush](https://mcprush.com/svergio/chat-export-mcp).
 
 **Legal & Two-Tier ToS:** Using this stack is subject to a two-tier Terms of Service enforced in the extension and server (`LEGAL.md` in each repository):
 1. **General Legal / Account Ban Risk ToS** — user-initiated export and local archival; you remain solely responsible for compliance with each AI provider's Terms of Service and account safety.

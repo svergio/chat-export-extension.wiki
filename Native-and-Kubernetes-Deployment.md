@@ -1,8 +1,8 @@
 # Native, Docker, and Kubernetes Deployment
 
-This guide covers persistent background deployment of `chat-export-server` across **macOS**, **Linux**, **Windows**, **Docker / Colima**, and **Kubernetes (`deploy/k8s`)**, while keeping the local-first loopback security model (`127.0.0.1:8765`).
+This guide covers persistent background deployment of `chat-export-server` on **macOS**, **Linux**, **Windows**, **Docker**, and **Kubernetes (`deploy/k8s`)**, with the default loopback bind (`127.0.0.1:8765`).
 
-**Browser automation** is performed by the **Chat Export Chrome extension** (WebSocket `ceb_` bridge into your logged-in tabs). You do **not** need Chrome DevTools MCP, Playwright, or an IDE-attached debugger for normal operation.
+Browser ops use the **Chat Export Chrome extension** (WebSocket `ceb_` into your logged-in tabs).
 
 ---
 
@@ -211,15 +211,11 @@ pm2 save
 
 ---
 
-## 4. Docker and Colima Deployment
+## 4. Docker Deployment
 
 ### Single-Container Stack (`chat-export-server/docker-compose.yml`)
 
-On macOS, [Colima](https://github.com/abiosoft/colima) provides a lightweight runtime without Docker Desktop:
-
 ```sh
-colima start
-docker context use colima
 cd chat-export-server
 cp .env.example .env    # set CHAT_EXPORT_ADMIN_PASS and tokens
 docker compose build

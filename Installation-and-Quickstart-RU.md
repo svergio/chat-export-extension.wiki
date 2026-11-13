@@ -71,20 +71,18 @@ server.log
 
 Смените `dashboard.password` до общего доступа к ПК. Удобнее **`.env`** (копия [`.env.example` сервера](https://github.com/svergio/chat-export-server/blob/main/.env.example)): `CHAT_EXPORT_ADMIN_PASS`, `CHAT_EXPORT_MCP_TOKEN`, `CHAT_EXPORT_BROWSER_TOKENS`, `CHAT_EXPORT_HOME`, `CHAT_EXPORT_PORT` и др. перекрывают `config.json` при старте.
 
-### Docker + Colima (опционально)
+### Docker (опционально)
 
-**Docker Desktop не нужен.** На macOS — [Colima](https://github.com/abiosoft/colima):
+Любой Docker-движок (Docker Desktop, Colima, …):
 
 ```sh
-colima start
-docker context use colima
 cp .env.example .env    # минимум CHAT_EXPORT_ADMIN_PASS
-docker --context colima compose build
-docker --context colima compose up -d
+docker compose build
+docker compose up -d
 curl -sS http://127.0.0.1:8765/health
 ```
 
-Данные — том Compose → `/data` в контейнере. Остановите контейнеры, если порт `8765` нужен локальному демону. Отдельный nginx-фронт: README сервера и [дашборда](https://github.com/svergio/chat-export-dashboard) + `docker-compose.yml`.
+Данные — том Compose → `/data`. Nginx-фронт: README сервера / [дашборда](https://github.com/svergio/chat-export-dashboard).
 
 ### Cursor MCP
 
@@ -105,11 +103,11 @@ curl -sS http://127.0.0.1:8765/health
 
 URL: `http://127.0.0.1:8765/dashboard/`. Логин/пароль из `config.json` (`admin` / `changeme` по умолчанию). Bearer `cem_` сюда не подставляется — отдельный секрет для MCP.
 
-## Фоновый деплой и связка с локальными LLM
+## Дальше по деплою
 
-- **Нативный автозапуск, Docker и Kubernetes:** см. [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) (`launchd` на macOS, `systemd --user` на Linux, Планировщик задач Windows / NSSM / PM2, Colima/Docker и `deploy/k8s`).
-- **Опциональный сценарий — локальная LLM:** см. [Опциональный сценарий: локальная LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide-RU) — подключение **внешнего** MCP-клиента (например Bonsai-27B через oMLX) к `http://127.0.0.1:8765/mcp`.
-- **Каталоги MCP:** сервер опубликован на [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) и [Glama](https://glama.ai/mcp/servers/svergio/chat-export-server).
+- Фон / Docker / Kubernetes: [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU)
+- Опционально локальная LLM как MCP-клиент: [гайд](Local-LLM-Bonsai-27B-Guide-RU)
+- Каталоги: [mcpservers.org](https://mcpservers.org/ru/), [Glama](https://glama.ai/mcp/servers/svergio/chat-export-server)
 
 ## Двухуровневое соглашение (Two-Tier ToS и `LEGAL.md`)
 

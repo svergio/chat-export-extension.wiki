@@ -4,7 +4,7 @@
 
 ## Автономный продукт
 
-Три публичных репозитория (extension, server, dashboard). Деплой **нативно** (macOS / Linux / Windows), **Docker / Colima** или **Kubernetes** (`deploy/k8s`). Автоматизация браузера — через **расширение MV3** в вашем профиле Chrome, **без** Chrome DevTools MCP и без облачного реле.
+Три публичных репозитория (extension, server, dashboard). Деплой **нативно** (macOS / Linux / Windows), через **Docker** или **Kubernetes** (`deploy/k8s`). Операции в браузере — через **расширение MV3** и локальный WebSocket-мост.
 
 ## Кому подходит / MCP-клиенты
 
@@ -19,7 +19,7 @@
 
 ## Сценарии использования
 
-Практические паттерны для расширения и локального MCP-моста — второй мозг в Obsidian, bake-off моделей, исследовательские агенты, датасеты, эксперименты с сессиями и «контент-ферма» (с предупреждениями про ToS): **[Сценарии использования](Use-Cases-RU)** · [EN](Use-Cases). Опциональный гайд: [локальная LLM через LangChain](Local-LLM-Bonsai-27B-Guide-RU) (Bonsai-27B — лишь пример стека).
+Практические паттерны: **[Сценарии использования](Use-Cases-RU)** · [EN](Use-Cases). Опционально: [локальная LLM как MCP-клиент](Local-LLM-Bonsai-27B-Guide-RU).
 
 См. оглавление на [Home](Home) (EN/RU ссылки):
 
@@ -38,7 +38,9 @@
 
 **Репозитории:** [extension](https://github.com/svergio/chat-export-extension) · [server](https://github.com/svergio/chat-export-server) · [dashboard](https://github.com/svergio/chat-export-dashboard)
 
-**Каталоги MCP:** [![MCP Servers](https://img.shields.io/badge/MCP_Servers-listed-2563eb)](https://mcpservers.org/ru/) · [![Glama MCP score](https://glama.ai/mcp/servers/svergio/chat-export-server/badges/score.svg)](https://glama.ai/mcp/servers/svergio/chat-export-server)
+**Каталоги MCP:** [![MCP Servers](https://img.shields.io/badge/MCP_Servers-listed-2563eb)](https://mcpservers.org/ru/) · [![Glama MCP score](https://glama.ai/mcp/servers/svergio/chat-export-server/badges/score.svg)](https://glama.ai/mcp/servers/svergio/chat-export-server) · [![Chat Export MCP server](https://mcprush.com/badge/chat-export-mcp/card.svg)](https://mcprush.com/to/chat-export-mcp?ref=badge)
+
+В каталоге [Mcprush](https://mcprush.com/svergio/chat-export-mcp).
 
 **Правовая информация и двухступенчатое соглашение (ToS):** использование стека регулируется двухуровневым соглашением (`LEGAL.md` в репозиториях):
 1. **Базовое соглашение (General Legal / Account Ban Risk ToS)** — ручной экспорт и локальное хранение; пользователь самостоятельно отвечает за соблюдение правил платформ и риски блокировки аккаунта.

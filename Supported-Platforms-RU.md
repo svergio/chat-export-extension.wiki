@@ -1,6 +1,6 @@
 # Поддерживаемые платформы
 
-Закрыто в релизе **v2.0.6** (нативный UI барa, папка по умолчанию, блок «Настройки экспорта») — **восемь** веб-провайдеров (`chatgpt`, `grok`, `grok-x`, `copilot`, `claude`, `qwen`, `deepseek`, `perplexity`; панель экспорта + полный цикл MCP при подключённом сервере). **Gemini в стек не входит.**
+В расширении — **двенадцать** веб-провайдеров (`chatgpt`, `grok`, `grok-x`, `copilot`, `claude`, `qwen`, `deepseek`, `perplexity`, `kimi`, `zai`, `minimax`, `janitorai`). MCP / protocol — **одиннадцать** ids; **JanitorAI** — только панель экспорта в расширении. **Gemini в стек не входит.**
 
 | Платформа (`id`) | Статус | Хосты | Экспорт | MCP | Заметки |
 |------------------|--------|-------|---------|-----|---------|
@@ -12,8 +12,12 @@
 | **Qwen** (`qwen`) | Shipped (v2.0.3+) | `chat.qwen.ai` | то же | то же | Блоки reasoning в экспорте |
 | **DeepSeek** (`deepseek`) | Shipped (v2.0.3+) | `chat.deepseek.com` | то же | то же | DeepThink / Search в композере |
 | **Perplexity** (`perplexity`) | Shipped (v2.0.3+) | `perplexity.ai`, `www.perplexity.ai` | то же | то же | Источники в экспорте |
+| **Kimi** (`kimi`) | Shipped | `kimi.com`, `www.kimi.com` | то же | то же | Канон — не `kimi.moonshot.cn` |
+| **Z.ai** (`zai`) | Shipped | `chat.z.ai` | то же | то же | Полный экспорт + MCP |
+| **MiniMax** (`minimax`) | Shipped | `agent.minimax.io` | то же | то же | Agent UI; не Hailuo |
+| **JanitorAI** (`janitorai`) | Shipped (только расширение) | `janitorai.com`, `www.janitorai.com` | то же | — | Только панель экспорта; не в protocol/MCP |
 
-## Галереи провайдеров (2.0.6)
+## Галереи провайдеров (2.0.9)
 
 | Платформа | Страница |
 |-----------|----------|
@@ -25,6 +29,10 @@
 | Qwen | [Provider-Qwen-RU](Provider-Qwen-RU) |
 | DeepSeek | [Provider-DeepSeek-RU](Provider-DeepSeek-RU) |
 | Perplexity | [Provider-Perplexity-RU](Provider-Perplexity-RU) |
+| Kimi | [Provider-Kimi-RU](Provider-Kimi-RU) |
+| Z.ai | [Provider-Zai-RU](Provider-Zai-RU) |
+| MiniMax | [Provider-MiniMax-RU](Provider-MiniMax-RU) |
+| JanitorAI | [Provider-JanitorAI-RU](Provider-JanitorAI-RU) |
 
 Сохранение: [Сохранение и Shift](Saving-and-Shift-Modes-RU).
 

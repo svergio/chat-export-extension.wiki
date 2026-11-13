@@ -14,7 +14,7 @@ URL: `http://127.0.0.1:8765/dashboard/` (static build from [chat-export-dashboar
 
 Admin login uses a server-side session (not your `cem_` MCP key). Configure credentials via server env / config — see server `SECURITY.md`.
 
-Themes: dark/light/auto and **eight** provider **skins** (ChatGPT, Grok, Grok-X, Copilot, Claude, Qwen, DeepSeek, Perplexity — match extension popup).
+Themes: dark/light/auto and **twelve** provider **skins** (ChatGPT, Grok, Grok-X, Copilot, Claude, Qwen, DeepSeek, Perplexity, Kimi, Z.ai, MiniMax, JanitorAI — match extension popup).
 
 ## Security model (local-first)
 
@@ -46,5 +46,5 @@ To protect users from accidental account flags on provider platforms, the stack 
 ## Deployment, Local LLM Guides, and MCP Listings
 
 - [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment) — macOS `launchd`, Linux `systemd --user`, Windows Task Scheduler / NSSM / PM2, Docker/Colima, and Kubernetes (`deploy/k8s` + loopback port-forward).
-- [Optional use case: local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) — example of driving the eight web providers from an **external** local MCP client.
+- [Optional use case: local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) — example of driving the MCP web providers from an **external** local MCP client.
 - Verified listings: [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) and [Glama (`svergio/chat-export-server`)](https://glama.ai/mcp/servers/svergio/chat-export-server).

@@ -1,8 +1,8 @@
 # Нативный деплой, Docker и Kubernetes
 
-Пошаговое руководство по запуску `chat-export-server` как фонового сервиса на **macOS**, **Linux**, **Windows**, в **Docker / Colima** и **Kubernetes (`deploy/k8s`)** с сохранением локальной модели безопасности (`127.0.0.1:8765`).
+Пошаговое руководство по запуску `chat-export-server` как фонового сервиса на **macOS**, **Linux**, **Windows**, в **Docker** и **Kubernetes (`deploy/k8s`)**, с bind по умолчанию на `127.0.0.1:8765`.
 
-**Автоматизация браузера** выполняется **расширением Chat Export** (WebSocket `ceb_` в ваших залогиненных вкладках). Для обычной работы **не нужны** Chrome DevTools MCP, Playwright и отладчик IDE.
+Операции в браузере — через **расширение Chat Export** (WebSocket `ceb_` в залогиненных вкладках).
 
 ---
 
@@ -211,15 +211,11 @@ pm2 save
 
 ---
 
-## 4. Деплой в Docker и Colima
+## 4. Деплой в Docker
 
 ### Одиночный контейнер (`chat-export-server/docker-compose.yml`)
 
-На macOS вместо Docker Desktop рекомендуется [Colima](https://github.com/abiosoft/colima):
-
 ```sh
-colima start
-docker context use colima
 cd chat-export-server
 cp .env.example .env    # укажите CHAT_EXPORT_ADMIN_PASS и токены
 docker compose build

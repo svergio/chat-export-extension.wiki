@@ -8,7 +8,7 @@
 
 ## Example: “local brain + web council”
 
-A fast private local model (any OpenAI-compatible `/v1` server — **LangChain** agents are the usual glue, or an optional stack such as **Bonsai-27B** on oMLX) can act as orchestrator while **Chat Export** handles browser-side list/export/ask on eight web UIs. You bring your own agent runtime; Chat Export does not ship one.
+A fast private local model (any OpenAI-compatible `/v1` server — **LangChain** agents are the usual glue, or an optional stack such as **Bonsai-27B** on oMLX) can act as orchestrator while **Chat Export** handles browser-side list/export/ask on twelve web UIs (eleven via MCP; JanitorAI is extension-only). You bring your own agent runtime; Chat Export does not ship one.
 
 Typical benefits of this pattern:
 

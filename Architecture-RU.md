@@ -72,7 +72,7 @@ flowchart LR
 | Вариант | Документация |
 |---------|----------------|
 | Нативный CLI (`chat-export-server start`) | [Установка и быстрый старт](Installation-and-Quickstart-RU), README сервера |
-| Docker / Colima | [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) |
+| Docker | [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU) |
 | Kubernetes (`deploy/k8s`) | [Нативный деплой, Docker и Kubernetes](Native-and-Kubernetes-Deployment-RU), `deploy/k8s/README.md` сервера |
 | Раздельный nginx-фронт | [Дашборд и безопасность](Dashboard-and-Security-RU), README dashboard |
 

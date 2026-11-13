@@ -72,20 +72,18 @@ See [extension README Configuration](https://github.com/svergio/chat-export-exte
 
 Set `dashboard.password` in `config.json` before sharing the machine. Prefer **`.env`** (copy [server `.env.example`](https://github.com/svergio/chat-export-server/blob/main/.env.example)): `CHAT_EXPORT_ADMIN_PASS`, `CHAT_EXPORT_MCP_TOKEN`, `CHAT_EXPORT_BROWSER_TOKENS`, `CHAT_EXPORT_HOME`, `CHAT_EXPORT_PORT`, and related keys override `config.json` at start.
 
-### Docker + Colima (optional)
+### Docker (optional)
 
-**Docker Desktop not required.** On macOS use [Colima](https://github.com/abiosoft/colima):
+Any Docker engine (Docker Desktop, Colima, …):
 
 ```sh
-colima start
-docker context use colima   # or: docker --context colima …
 cp .env.example .env        # set CHAT_EXPORT_ADMIN_PASS at minimum
-docker --context colima compose build
-docker --context colima compose up -d
+docker compose build
+docker compose up -d
 curl -sS http://127.0.0.1:8765/health
 ```
 
-Data: Compose volume → `/data` inside the server container. Stop containers when finished if a local daemon should own `:8765`. Split nginx front for dashboard static: see server and [dashboard](https://github.com/svergio/chat-export-dashboard) README + maintainer `docker-compose.yml`.
+Data: Compose volume → `/data`. Split nginx front: server / [dashboard](https://github.com/svergio/chat-export-dashboard) README.
 
 ### Cursor MCP snippet (optional client)
 
@@ -114,11 +112,11 @@ Workflow: `chat-export-server key new` → paste into MCP config → `browsers_b
 
 Enroll browser tokens (`ceb_`) from **Browsers**; rotate MCP keys from **Settings**.
 
-## Production Deployment & Local LLM Orchestration
+## More deployment
 
-- **Persistent Background & Cluster Deployments:** See [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment) for `launchd` (macOS), `systemd --user` (Linux), Windows Task Scheduler / NSSM / PM2, Colima/Docker, and Kubernetes (`deploy/k8s`).
-- **Optional use case — local LLM:** See [Optional use case: local LLM + Bonsai-27B](Local-LLM-Bonsai-27B-Guide) for wiring an **external** MCP client (e.g. Bonsai-27B via oMLX) to `http://127.0.0.1:8765/mcp`.
-- **Public MCP Listings:** Listed on [MCP Servers (`mcpservers.org`)](https://mcpservers.org/ru/) and [Glama](https://glama.ai/mcp/servers/svergio/chat-export-server).
+- Background / Docker / Kubernetes: [Native, Docker, and Kubernetes Deployment](Native-and-Kubernetes-Deployment)
+- Optional local LLM as MCP client: [Local LLM guide](Local-LLM-Bonsai-27B-Guide)
+- Listings: [mcpservers.org](https://mcpservers.org/ru/), [Glama](https://glama.ai/mcp/servers/svergio/chat-export-server)
 
 ## Legal & Two-Tier Terms of Service (`LEGAL.md`)
 

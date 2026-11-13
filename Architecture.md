@@ -72,7 +72,7 @@ Protocol schemas: `packages/protocol/` in [chat-export-server](https://github.co
 | Surface | Where documented |
 |---------|------------------|
 | Native CLI (`chat-export-server start`) | [Installation and Quickstart](Installation-and-Quickstart), server README |
-| Docker / Colima | [Native and Kubernetes Deployment](Native-and-Kubernetes-Deployment) |
+| Docker | [Native and Kubernetes Deployment](Native-and-Kubernetes-Deployment) |
 | Kubernetes (`deploy/k8s`) | [Native and Kubernetes Deployment](Native-and-Kubernetes-Deployment), server `deploy/k8s/README.md` |
 | Split nginx front (optional) | [Dashboard and security](Dashboard-and-Security), dashboard README |
 
